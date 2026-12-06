@@ -34,8 +34,8 @@ jobs:
       - name: build web
         run: pnpm --filter @imput/cobalt-web build
         env:
-          # url pública da api (render) — configure em settings > secrets and variables > actions > variables
-          WEB_DEFAULT_API: ${{ vars.API_URL }}
+          # url pública da api no render (mude aqui se a url mudar)
+          WEB_DEFAULT_API: https://downloader-api-xs6d.onrender.com/
           # o pages atende em https://<user>.github.io/downloader/
           WEB_BASE: /downloader
 
