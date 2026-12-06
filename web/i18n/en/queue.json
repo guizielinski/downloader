@@ -1,16 +1,16 @@
 {
-    "title": "processing queue",
-    "stub": "nothing here yet, just the two of us.\ntry downloading something!",
+    "title": "fila de processamento",
+    "stub": "nada por aqui, só nós dois.\ntenta baixar alguma coisa!",
 
-    "state.waiting": "queued",
-    "state.retrying": "retrying",
-    "state.starting": "starting",
+    "state.waiting": "na fila",
+    "state.retrying": "tentando de novo",
+    "state.starting": "iniciando",
 
-    "state.starting.fetch": "starting downloading",
-    "state.starting.remux": "starting remuxing",
-    "state.starting.encode": "starting transcoding",
+    "state.starting.fetch": "iniciando o download",
+    "state.starting.remux": "iniciando o remux",
+    "state.starting.encode": "iniciando a transcodificação",
 
-    "state.running.remux": "remuxing",
-    "state.running.fetch": "downloading",
-    "state.running.encode": "transcoding"
+    "state.running.remux": "remuxando",
+    "state.running.fetch": "baixando",
+    "state.running.encode": "transcodificando"
 }

@@ -1,7 +1,7 @@
 {
-    "title": "drag or select a file",
-    "title.multiple": "drag or select files",
-    "title.drop": "drop the file here!",
-    "title.drop.multiple": "drop the files here!",
-    "accept": "supported formats: {{ formats }}."
+    "title": "arraste ou selecione um arquivo",
+    "title.multiple": "arraste ou selecione arquivos",
+    "title.drop": "solte o arquivo aqui!",
+    "title.drop.multiple": "solte os arquivos aqui!",
+    "accept": "formatos suportados: {{ formats }}."
 }

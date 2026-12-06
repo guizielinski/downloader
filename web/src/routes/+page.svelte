@@ -21,10 +21,6 @@
         <Meowbalt emotion="smile" />
         <Omnibox />
     </main>
-    <div id="terms-note">
-        {$t("save.terms.note.agreement")}
-        <a href="/about/terms">{$t("save.terms.note.link")}</a>
-    </div>
 </div>
 
 <style>
@@ -43,23 +39,9 @@
         gap: 15px;
     }
 
-    #terms-note {
-        bottom: 0;
-        color: var(--gray);
-        font-size: 12px;
-        text-align: center;
-        padding-bottom: 6px;
-        font-weight: 500;
-    }
-
     @media screen and (max-width: 535px) {
         #cobalt-save-container {
             padding-top: calc(var(--padding) / 2);
-        }
-
-        #terms-note {
-            font-size: 11px;
-            padding-bottom: 0;
         }
     }
 </style>

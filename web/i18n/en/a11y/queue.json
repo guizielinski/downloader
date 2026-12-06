@@ -1,5 +1,5 @@
 {
-    "status.default": "processing queue",
-    "status.completed": "processing queue. all tasks are completed.",
-    "status.ongoing": "processing queue. ongoing tasks."
+    "status.default": "fila de processamento",
+    "status.completed": "fila de processamento. todas as tarefas concluídas.",
+    "status.ongoing": "fila de processamento. tarefas em andamento."
 }

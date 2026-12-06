@@ -1,13 +1,13 @@
 {
-    "link_area": "link input area",
-    "link_area.turnstile": "link input area. checking if you're not a robot.",
-    "clear_input": "clear input",
-    "download": "download",
-    "download.think": "processing the link...",
-    "download.check": "verifying download...",
-    "download.done": "downloading done",
-    "download.error": "downloading error",
+    "link_area": "área de inserção do link",
+    "link_area.turnstile": "área de inserção do link. verificando se você não é um robô.",
+    "clear_input": "limpar campo",
+    "download": "baixar",
+    "download.think": "processando o link...",
+    "download.check": "verificando o download...",
+    "download.done": "download concluído",
+    "download.error": "erro no download",
 
-    "tutorial.shortcut.photos": "add photos shortcut",
-    "tutorial.shortcut.files": "add files shortcut"
+    "tutorial.shortcut.photos": "atalho para fotos",
+    "tutorial.shortcut.files": "atalho para arquivos"
 }

@@ -1,22 +1,22 @@
 {
-    "reset_settings.title": "reset all settings?",
-    "reset_settings.body": "are you sure you want to reset all settings? this action is immediate and irreversible.",
+    "reset_settings.title": "redefinir todas as configurações?",
+    "reset_settings.body": "tem certeza de que quer redefinir todas as configurações? esta ação é imediata e irreversível.",
 
-    "picker.title": "select what to save",
-    "picker.description.desktop": "click an item to save it. images can also be saved via the right click menu.",
-    "picker.description.phone": "press an item to save it. images can also be saved with a long press.",
-    "picker.description.ios": "press an item to save it with a shortcut. images can also be saved with a long press.",
+    "picker.title": "selecione o que salvar",
+    "picker.description.desktop": "clique num item para salvá-lo. imagens também podem ser salvas pelo menu do botão direito.",
+    "picker.description.phone": "toque num item para salvá-lo. imagens também podem ser salvas com um toque longo.",
+    "picker.description.ios": "toque num item para salvá-lo com um atalho. imagens também podem ser salvas com um toque longo.",
 
-    "saving.title": "choose how to save",
-    "saving.blocked": "cobalt tried opening the file in a new tab, but your browser blocked it. you can allow pop-ups for cobalt to prevent this from happening next time.",
-    "saving.timeout": "cobalt tried saving the file automatically, but your browser stopped it. you have to select a preferred method manually.",
+    "saving.title": "escolha como salvar",
+    "saving.blocked": "o cobalt tentou abrir o arquivo numa nova aba, mas o seu navegador bloqueou. você pode permitir pop-ups para o cobalt pra evitar que isso aconteça de novo.",
+    "saving.timeout": "o cobalt tentou salvar o arquivo automaticamente, mas o seu navegador impediu. você precisa selecionar um método manualmente.",
 
-    "safety.title": "important safety notice",
+    "safety.title": "aviso importante de segurança",
 
-    "import.body": "importing unknown or corrupted files may unexpectedly alter or break cobalt functionality. only import files that you've personally exported and haven't modified. if you were asked to import this file by someone - don't do it.\n\nwe are not responsible for any harm caused by importing unknown setting files.",
+    "import.body": "importar arquivos desconhecidos ou corrompidos pode alterar ou quebrar o funcionamento do cobalt de forma inesperada. importe apenas arquivos que você mesmo exportou e não modificou. se alguém pediu pra importar este arquivo — não faça.\n\nnão nos responsabilizamos por qualquer dano causado por importar arquivos de configuração desconhecidos.",
 
-    "safety.custom_instance.body": "custom instances can potentially pose privacy & safety risks.\n\nbad instances can:\n1. redirect you away from cobalt and try to scam you.\n2. log all information about your requests, store it forever, and use it to track you.\n3. serve you malicious files (such as malware).\n4. force you to watch ads, or make you pay for downloading.\n\nafter this point, we can't protect you. please be mindful of what instances to use and always trust your gut. if anything feels off, come back to this page, reset the custom instance, and report it to us on github.",
+    "safety.custom_instance.body": "instâncias personalizadas podem oferecer riscos de privacidade e segurança.\n\ninstâncias ruins podem:\n1. redirecionar você pra fora do cobalt e tentar aplicar golpes.\n2. registrar todas as informações das suas requisições, guardar pra sempre e usar pra rastrear você.\n3. servir arquivos maliciosos (como malware).\n4. forçar você a ver anúncios ou pagar pelo download.\n\ndaqui pra frente não conseguimos te proteger. fica atento às instâncias que usa e confie no seu instinto. se algo parecer estranho, volte nesta página, redefina a instância personalizada e denuncie no github.",
 
-    "clear_cache.title": "clear all cache?",
-    "clear_cache.body": "all files from the processing queue will be removed and on-device features will take longer to load. this action is immediate and irreversible."
+    "clear_cache.title": "limpar todo o cache?",
+    "clear_cache.body": "todos os arquivos da fila de processamento serão removidos e os recursos locais vão demorar mais pra carregar. esta ação é imediata e irreversível."
 }

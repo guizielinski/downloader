@@ -1,8 +1,5 @@
 {
-    "save": "save",
-    "settings": "settings",
-    "updates": "updates",
-    "donate": "donate",
-    "about": "about",
+    "save": "baixar",
+    "settings": "config",
     "remux": "remux"
 }
