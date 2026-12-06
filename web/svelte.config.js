@@ -79,6 +79,8 @@ const config = {
             pollInterval: 60000
         },
         paths: {
+            // WEB_BASE permite publicar sob um subpath (ex.: github pages /downloader)
+            base: process.env.WEB_BASE || '',
             relative: false
         },
         alias: {

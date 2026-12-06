@@ -1,5 +1,6 @@
 <script lang="ts">
     import { page } from "$app/stores";
+    import { base } from "$app/paths";
 
     import IconChevronRight from "@tabler/icons-svelte/IconChevronRight.svelte";
 
@@ -8,12 +9,14 @@
     export let icon: ConstructorOfATypedSvelteComponent;
     export let iconColor: "gray" | "blue" | "green" | "magenta" | "purple" | "orange" = "gray";
 
-    $: isActive = $page.url.pathname === path;
+    // base-prefixa o link (necessário pra hospedar em subpath, ex.: github pages)
+    $: href = `${base}${path}`;
+    $: isActive = $page.url.pathname === href;
 </script>
 
 <a
     class="subnav-tab"
-    href={path}
+    href={href}
     class:active={isActive}
     role="button"
 >

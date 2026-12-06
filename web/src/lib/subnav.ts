@@ -1,13 +1,14 @@
 import { browser } from "$app/environment";
+import { base } from "$app/paths";
 
 const defaultNavPage = (page: "settings") => {
     if (browser && window.innerWidth <= 750) {
-        return `/${page}`;
+        return `${base}/${page}`;
     }
 
     switch (page) {
         case "settings":
-            return "/settings/appearance";
+            return `${base}/settings/appearance`;
     }
 }
 

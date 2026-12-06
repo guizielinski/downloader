@@ -1,5 +1,6 @@
 <script lang="ts">
     import { page } from "$app/stores";
+    import { base } from "$app/paths";
 
     import { t } from "$lib/i18n/translations";
 
@@ -13,8 +14,11 @@
 
     let tab: HTMLElement;
 
-    $: currentTab = $page.url.pathname.split("/")[1];
-    $: baseTabPath = path.split("/")[1];
+    // compara sem o base do app (necessário pra hospedar em subpath, ex.: github pages)
+    const stripBase = (p: string) => (base && p.startsWith(base) ? p.slice(base.length) : p);
+
+    $: currentTab = stripBase($page.url.pathname).split("/")[1] || "";
+    $: baseTabPath = stripBase(path).split("/")[1] || "";
 
     $: isTabActive = currentTab === baseTabPath;
 

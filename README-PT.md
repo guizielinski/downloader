@@ -67,6 +67,56 @@ Se o YouTube voltar a bloquear (gato e rato eterno), alternativas na ordem:
 - `origin` → **este repo** (guizielinski/downloader)
 - `upstream` → imputnet/cobalt (projeto original)
 
+## Deploy público (GitHub Pages + Render)
+
+O GitHub Pages só hospeda arquivos estáticos — o frontend dá, mas a **API precisa
+rodar numa máquina**. Setup usado aqui: frontend no Pages + API no Render (grátis,
+via Docker).
+
+### 1. API no Render (uma vez)
+
+1. `render.com` → criar conta (login com GitHub)
+2. **New + → Web Service** → conectar o repo `guizielinski/downloader`
+3. Nome: `downloader-api` (define a URL), região mais próxima, runtime **Docker**
+   (detecta o Dockerfile sozinho), instance type **Free**
+4. Environment variables:
+   - `API_URL` = `https://downloader-api.onrender.com/` (a URL pública do serviço)
+   - `CUSTOM_INNERTUBE_CLIENT` = `VISIONOS` (fix do YouTube)
+5. Create Web Service → aguardar o build
+
+O plano Free "dorme" após 15 min sem uso; a primeira requisição depois disso
+demora ~1 minuto pra acordar.
+
+### 2. Liberar a variável da API no GitHub (uma vez)
+
+Repo → **Settings → Secrets and variables → Actions → Variables tab →
+New repository variable**:
+- Name: `API_URL` — Value: `https://downloader-api.onrender.com/`
+
+### 3. Ligar o GitHub Pages (uma vez)
+
+Repo → **Settings → Pages → Source: GitHub Actions**.
+
+### 4. Publicar
+
+Push na `main` dispara o workflow `.github/workflows/pages.yml` (ou rode
+manualmente em **Actions → deploy web to github pages → Run workflow**).
+
+Site final: **https://guizielinski.github.io/downloader/**
+
+### Avisos
+
+- O primeiro run do workflow **vai falhar** até a variável `API_URL` existir (o
+  build exige `WEB_DEFAULT_API`).
+- Sem headers COOP/COEP no Pages, o processamento local (WebCodecs/libav) fica
+  indisponível — os downloads caem pro processamento no servidor (a API do
+  Render faz o remux com ffmpeg). Funciona igual, só muda onde processa.
+- YouTube em IP de datacenter (Render) pode sofrer mais bloqueio que em casa;
+  VISIONOS é a melhor configuração testada. Se piorar, veja as alternativas na
+  seção do fix do YouTube.
+- Qualquer mudança na URL da API (renomear o serviço no Render) exige atualizar
+  a variável `API_URL` e rodar o workflow de novo.
+
 ## Primeira vez (já feito, fica aqui como referência)
 
 1. Node 24 baixado em `.tools/node24/` — o Node 26 do sistema não compila o

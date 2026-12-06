@@ -11,6 +11,7 @@
     import { updated } from "$app/stores";
     import { browser } from "$app/environment";
     import { afterNavigate } from "$app/navigation";
+    import { base } from "$app/paths";
 
     import "$lib/polyfills";
     import env from "$lib/env";
@@ -97,7 +98,12 @@
     lang={$locale}
 >
     {#if preloadAssets}
-        <div id="preload" aria-hidden="true">??</div>
+        <div
+            id="preload"
+            aria-hidden="true"
+            style="content: url({base}/meowbalt/smile.png) url({base}/meowbalt/error.png)
+                url({base}/meowbalt/question.png) url({base}/meowbalt/think.png)"
+        >??</div>
     {/if}
     <div
         id="cobalt"
@@ -212,13 +218,12 @@
     }
 
     /* preload assets to prevent flickering when they appear on screen */
+    /* (as urls referenciadas ficam no style inline do elemento, com o base do app) */
     #preload {
         width: 0;
         height: 0;
         position: absolute;
         z-index: -10;
-        content: url(/meowbalt/smile.png) url(/meowbalt/error.png)
-            url(/meowbalt/question.png) url(/meowbalt/think.png);
 
         font-family: "Noto Sans Mono";
         font-size: 0;
