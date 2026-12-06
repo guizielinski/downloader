@@ -37,12 +37,18 @@ const updateSession = (newSession) => {
 
 const loadSession = async () => {
     const sessionServerUrl = new URL(env.ytSessionServer);
-    sessionServerUrl.pathname = "/get_pot";
+    // yt-session-generator atual expõe /token (o /get_pot antigo não existe mais)
+    sessionServerUrl.pathname = "/token";
 
     const newSession = await fetch(
         sessionServerUrl,
-        { method: 'POST', dispatcher: defaultAgent }
+        { dispatcher: defaultAgent }
     ).then(a => a.json());
+
+    // normaliza os nomes de campo entre as variantes do generator
+    newSession.potoken ??= newSession.poToken;
+    newSession.visitor_data ??= newSession.visitorData ?? newSession.contentBinding;
+    newSession.updated ??= new Date().getTime();
 
     validateSession(newSession);
 

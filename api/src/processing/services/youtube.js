@@ -205,17 +205,16 @@ export default async function (o) {
     }
 
     // iOS client doesn't have adaptive formats of resolution >1080p,
-    // so we use the WEB_EMBEDDED client instead for those cases
+    // so we use the WEB_EMBEDDED client instead for those cases.
+    // upstream gates this by quality > 1080, but youtube also demands
+    // po_token attestation for <=1080 on datacenter ips — use the
+    // session server for any request when it has tokens available.
+    // if the session server is down or has no tokens yet, fall back
+    // gracefully to the regular client flow.
+    const sessionTokens = getYouTubeSession();
     let useSession =
         env.ytSessionServer && (
-            (
-                !useHLS
-                && innertubeClient === "IOS"
-                && (
-                    (quality > 1080 && o.codec !== "h264")
-                    || (quality > 1080 && o.codec !== "vp9")
-                )
-            )
+            !useHLS && Boolean(sessionTokens?.potoken)
         );
 
     // we can get subtitles reliably only from the iOS client
