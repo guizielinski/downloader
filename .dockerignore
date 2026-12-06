@@ -1,21 +1,9 @@
-# OS directory info files
-.DS_Store
-desktop.ini
-
-# node
 node_modules
-
-# static build
-build
-
-# secrets
-.env
-.env.*
-!.env.example
-cookies.json
-
-# docker
-docker-compose.yml
-
-# ide
-.vscode
+web/build
+web/node_modules
+api/node_modules
+.tools
+.git
+api/.env
+web/.env
+*.log

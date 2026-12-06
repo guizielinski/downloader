@@ -18,7 +18,18 @@ FROM base AS api
 WORKDIR /app
 
 COPY --from=build --chown=node:node /prod/api /app
-COPY --from=build --chown=node:node /app/.git /app/.git
+
+# a api lê commit/branch/remote de .git em runtime, mas o contexto de build
+# do render (e outros cis) não inclui a pasta .git — geramos um stub mínimo.
+# RENDER_GIT_COMMIT é fornecido pelo render no build; fora dele, usa zeros.
+RUN mkdir -p /app/.git/logs && \
+    printf 'ref: refs/heads/main' > /app/.git/HEAD && \
+    printf '0000000000000000000000000000000000000000 %s - ci\n' \
+        "${RENDER_GIT_COMMIT:-0000000000000000000000000000000000000000}" \
+        > /app/.git/logs/HEAD && \
+    printf '[remote "origin"]\n\turl = https://github.com/guizielinski/downloader.git\n' \
+        > /app/.git/config && \
+    chown -R node:node /app/.git
 
 USER node
 
